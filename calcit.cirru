@@ -258,7 +258,7 @@
                   raise |expected-waving-rail-event
               {}
           :examples $ []
-          :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
+          :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state) (:open :decode)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require (|shortid :as shortid)
@@ -344,7 +344,7 @@
                           Op :states path fields
                 _ $ raise |Unknown-operation
           :examples $ []
-          :schema $ quote $ Fn Input (-> Op) (:generics Input)
+          :schema $ quote $ Fn Input (-> Op) (:generics Input) (:open :decode)
         'store $ %{} 'CodeEntry (:doc |)
           :code $ quote $ def store
             Store :tab :drafts :x 0 :rail initial-state :states $ {}
