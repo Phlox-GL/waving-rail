@@ -8,7 +8,7 @@ Inspired by https://twitter.com/wonderofscience/status/1269426023080144896
 
 Workflow https://github.com/mvc-works/phlox-workflow
 
-本地开发使用正式 Calcit / `@calcit/procs` **0.60.1**。升级后请重装依赖、构建并刷新。轨迹公式、控制范围、初始状态与页面 HUD 提示保持原行为。Phlox 布尔属性现受检为 Bool。
+本地开发使用正式 Calcit / `@calcit/procs` **0.61.0**。升级后请重装依赖、构建并刷新。轨迹公式、控制范围、初始状态与页面 HUD 提示保持原行为。Phlox 布尔属性现受检为 Bool。
 
 正式模块为 Phlox 0.13.5、Touch Control 0.0.51、JS FFI 0.2.31 和 Pointed Prompt 0.0.38。控件回调继续在入口校验并解码原有事件，业务状态保留具名类型。
 

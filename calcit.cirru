@@ -231,7 +231,7 @@
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
-            if dev? $ load-console-formatter!
+            if dev? $ calcit.js/load-console-formatter!
             whenFontsReady $ fn () $ render-app!
             add-watch! *rail-store :change $ fn (s p) (render-app!)
             println "|App Started"
