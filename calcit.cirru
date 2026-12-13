@@ -87,39 +87,49 @@
                     {}
                       :position $ :p1 state
                       :radius 4
-                      :on-change $ fn (p d!)
-                        d! $ app.schema/Op :rail-state $ assoc state :p1
-                          decode-map-as p $ List Number
+                      :on-change $ on-fn $ fn (p d!)
+                        match (val->numbers p)
+                          (:some pos)
+                            d! :rail-state $ rail-state->props $ assoc state :p1 pos
+                          (:none) &unit
                   comp-drag-point
                     decode-map-as (>> states :r1) (Map Tag app.schema/WidgetStateField)
                     {}
                       :position $ complex/add (:p1 state)
                         [] (:r1 state) 0
                       :radius 4
-                      :on-change $ fn (p d!)
-                        d! $ app.schema/Op :rail-state $ assoc state :r1
-                          -
-                            .unwrap $ first $ decode-map-as p (List Number)
-                            .unwrap $ first $ :p1 state
+                      :on-change $ on-fn $ fn (p d!)
+                        match (val->numbers p)
+                          (:some pos)
+                            d! :rail-state $ rail-state->props $ assoc state :r1
+                              -
+                                .unwrap $ first pos
+                                .unwrap $ first $ :p1 state
+                          (:none) &unit
                   comp-drag-point
                     decode-map-as (>> states :p2) (Map Tag app.schema/WidgetStateField)
                     {}
                       :position $ :p2 state
                       :radius 4
-                      :on-change $ fn (p d!)
-                        d! $ app.schema/Op :rail-state $ assoc state :p2
-                          decode-map-as p $ List Number
+                      :on-change $ on-fn $ fn (p d!)
+                        match (val->numbers p)
+                          (:some pos)
+                            d! :rail-state $ rail-state->props $ assoc state :p2 pos
+                          (:none) &unit
                   comp-drag-point
                     decode-map-as (>> states :r2) (Map Tag app.schema/WidgetStateField)
                     {}
                       :position $ complex/add (:p2 state)
                         [] (:r2 state) 0
                       :radius 4
-                      :on-change $ fn (p d!)
-                        d! $ app.schema/Op :rail-state $ assoc state :r2
-                          -
-                            .unwrap $ first $ decode-map-as p (List Number)
-                            .unwrap $ first $ :p2 state
+                      :on-change $ on-fn $ fn (p d!)
+                        match (val->numbers p)
+                          (:some pos)
+                            d! :rail-state $ rail-state->props $ assoc state :r2
+                              -
+                                .unwrap $ first pos
+                                .unwrap $ first $ :p2 state
+                          (:none) &unit
                 comp-slider
                   decode-map-as (>> states :steps) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -129,8 +139,11 @@
                     :min 2
                     :position $ [] 140 -280
                     :title |Steps
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :steps (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :steps num
+                        (:none) &unit
                 comp-slider
                   decode-map-as (>> states :v0) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -140,8 +153,11 @@
                     :min 0.0001
                     :max 2
                     :position $ [] -280 -280
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :v0 (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :v0 num
+                        (:none) &unit
                 comp-slider
                   decode-map-as (>> states :v1) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -151,8 +167,11 @@
                     :min 1
                     :position $ [] -140 -280
                     :round? true
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :v1 (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :v1 num
+                        (:none) &unit
                 comp-slider
                   decode-map-as (>> states :v2) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -162,8 +181,11 @@
                     :min 1
                     :round? true
                     :position $ [] 0 -280
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :v2 (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :v2 num
+                        (:none) &unit
                 comp-slider
                   decode-map-as (>> states :alpha) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -174,8 +196,11 @@
                     :max 1
                     :round? false
                     :position $ [] 280 -280
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :alpha (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :alpha num
+                        (:none) &unit
                 comp-slider
                   decode-map-as (>> states :phi2) (Map Tag app.schema/WidgetStateField)
                   {}
@@ -186,10 +211,13 @@
                     :max 360
                     :round? false
                     :position $ [] 420 -280
-                    :on-change $ fn (v d!)
-                      d! $ app.schema/Op :rail-state $ assoc state :phi2 (decode-map-as v 'Number)
+                    :on-change $ on-fn $ fn (v d!)
+                      match (val->number v)
+                        (:some num)
+                          d! :rail-state $ rail-state->props $ assoc state :phi2 num
+                        (:none) &unit
           :examples $ []
-          :schema $ quote $ Fn app.schema/Store (-> phlox.schema/PhloxElement)
+          :schema $ quote $ Fn app.schema/Store (-> phlox.schema/PhloxElement) (:features :io :state)
         'gen-trails $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn gen-trails (state)
             ->
@@ -199,16 +227,38 @@
                   cal-position (:p1 state) (:r1 state) (:v0 state) (:v1 state) 0 idx
                   cal-position (:p2 state) (:r2 state) (:v0 state) (:v2 state) (:phi2 state) idx
           :examples $ []
-          :schema $ quote $ Fn app.schema/RailState
-            -> $ List $ Tuple (Tuple Number Number) (Tuple Number Number)
+          :schema $ quote $ Fn RailState
+            -> $ List $ List (Tuple Number Number)
+        'rail-state->props $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn rail-state->props (s)
+            {}
+              :v0 $ :v0 s
+              :r1 $ :r1 s
+              :p1 $ :p1 s
+              :v1 $ :v1 s
+              :r2 $ :r2 s
+              :p2 $ :p2 s
+              :v2 $ :v2 s
+              :phi2 $ :phi2 s
+              :steps $ :steps s
+              :alpha $ :alpha s
+          :examples $ []
+          :schema $ quote $ Fn RailState
+            -> $ Map PhloxChildKey PhloxPropValue
+          :tests $ [] $ %{} 'TestEntry (:name |rail-state-props-roundtrip)
+            :code $ quote $ let
+                props $ rail-state->props app.schema/initial-state
+              assert= app.schema/initial-state $ decode-map-as props app.schema/RailState
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.container
           :require
-            phlox.core :refer $ defcomp >> hslx container path-graphics-with ffi-cos ffi-sin
-            phlox.schema :refer $ PathOp
+            phlox.core :refer $ defcomp >> hslx container path-graphics-with ffi-cos ffi-sin on-fn
+            phlox.schema :refer $ PathOp PhloxChildKey PhloxPropValue
             app.complex :as complex
             phlox.comp.slider :refer $ comp-slider
             phlox.comp.drag-point :refer $ comp-drag-point
+            phlox.util :refer $ val->number val->numbers
+            app.schema :refer $ RailState
     'app.main $ %{} 'FileEntry
       :defs $ {}
         '*rail-store $ %{} 'CodeEntry (:doc |)
@@ -232,20 +282,61 @@
         'main! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn main! ()
             if dev? $ calcit.js/load-console-formatter!
-            whenFontsReady $ fn () $ render-app!
+            let
+                on-fonts-ready! $ js-cast whenFontsReady $ Fn
+                  Fn (-> Unit) (:features :io :js-ffi :state)
+                  -> Unit
+              on-fonts-ready! $ fn () $ render-app!
             add-watch! *rail-store :change $ fn (s p) (render-app!)
             println "|App Started"
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
+        'phlox-op->op $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn phlox-op->op (op)
+            match op
+              (:states cursor data-opt)
+                match data-opt
+                  (:some data)
+                    let
+                        path $ decode-map-as cursor $ List schema/CursorKey
+                        fields $ decode-map-as data $ Map Tag schema/WidgetValue
+                      Some $ schema/Op :states path fields
+                  (:none) None
+              (:op tag data-opt)
+                match tag
+                  :rail-state $ match data-opt
+                    (:some data)
+                      Some $ schema/Op :rail-state $ decode-map-as data schema/RailState
+                    (:none) None
+                  _ $ raise |Unknown-operation
+          :examples $ []
+          :schema $ quote $ Fn PhloxOp
+            -> $ Option schema/Op
+          :tests $ [] $ %{} 'TestEntry (:name |phlox-op-adapter)
+            :code $ quote $ let
+                props $ app.container/rail-state->props schema/initial-state
+              assert=
+                Some $ schema/Op :rail-state schema/initial-state
+                phlox-op->op $ PhloxOp :op :rail-state $ Some props
+              assert=
+                Some $ schema/Op :states ([] :steps)
+                  {} $ :dragging? true
+                phlox-op->op $ PhloxOp :states ([] :steps)
+                  Some $ {} $ :dragging? true
+              assert= None $ phlox-op->op $ PhloxOp :op :rail-state None
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
               do (println "|Code updated.") (clear-phlox-caches!) (remove-watch! *rail-store :change)
                 add-watch! *rail-store :change $ fn (store prev) (render-app!)
                 render-app!
-                hud! |ok~ |Ok
-              hud! |error build-errors
+                let
+                    hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
+                  hud-ok! |ok~ |Ok
+              let
+                  hud-err! $ js-cast hud! $ Fn String (JsNullish JsObject) (-> Unit)
+                hud-err! |error build-errors
             , &unit
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -253,12 +344,12 @@
           :code $ quote $ defn render-app! ()
             render! (comp-container @*rail-store)
               fn (op)
-                if (enum? op)
-                  dispatch! $ schema/normalize-op op
-                  raise |expected-waving-rail-event
+                match (phlox-op->op op)
+                  (:some app-op) (dispatch! app-op)
+                  (:none) &unit
               {}
           :examples $ []
-          :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state) (:open :decode)
+          :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.main
           :require (|shortid :as shortid)
@@ -270,6 +361,7 @@
             |../assets/fonts.mjs :refer $ whenFontsReady
             |./calcit.build-errors :default build-errors
             |bottom-tip :default hud!
+            phlox.schema :refer $ PhloxOp
     'app.schema $ %{} 'FileEntry
       :defs $ {}
         'ControlNode $ %{} 'CodeEntry (:doc |)
@@ -353,8 +445,25 @@
       :ns $ %{} 'NsEntry (:doc |)
         :code $ quote $ ns app.schema
     'app.updater $ %{} 'FileEntry
-      :defs $ {} $ 'updater
-        %{} 'CodeEntry (:doc |)
+      :defs $ {}
+        'assoc-control-node $ %{} 'CodeEntry (:doc |)
+          :code $ quote $ defn assoc-control-node (tree path value)
+            if (empty? path) tree $ let
+                k $ .unwrap $ first path
+                rest-path $ rest path
+              if (empty? rest-path) (assoc tree k value)
+                let
+                    branch $ match (get tree k)
+                      (:some existing)
+                        match existing
+                          (Map m) m
+                          _ $ {}
+                      (:none) ({})
+                  assoc tree k $ assoc-control-node branch rest-path value
+          :examples $ []
+          :schema $ quote $ Fn (Map app.schema/CursorKey app.schema/ControlNode) (List app.schema/CursorKey) app.schema/ControlNode
+            -> $ Map app.schema/CursorKey app.schema/ControlNode
+        'updater $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn updater (store op op-id op-time)
             match op
               (:add-x)
@@ -363,9 +472,26 @@
                   assoc store :x $ if (> x 10) 0 $ + x 1
               (:tab tab) (assoc store :tab tab)
               (:states cursor data)
-                assoc store :states $ decode-map-as
-                  assoc-in (:states store) (conj cursor :data) data
-                  Map Tag app.schema/ControlNode
+                let
+                    full-path $ conj cursor :data
+                    k0 $ .unwrap $ first full-path
+                    rest-path $ rest full-path
+                  match k0
+                    (Tag root-key)
+                      let
+                          next-states $ if (empty? rest-path)
+                            assoc (:states store) root-key data
+                            let
+                                branch $ match
+                                  get (:states store) root-key
+                                  (:some existing)
+                                    match existing
+                                      (Map m) m
+                                      _ $ {}
+                                  (:none) ({})
+                              assoc (:states store) root-key $ assoc-control-node branch rest-path data
+                        assoc store :states next-states
+                    _ $ raise |expected-tag-root-cursor
               (:rail-state state) (assoc store :rail state)
               (:hydrate-storage data) data
           :examples $ []
