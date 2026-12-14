@@ -276,6 +276,7 @@
             reset! *rail-store $ updater @*rail-store op
               decode-map-as (shortid/generate) String
               decode-map-as (js/Date.now) Number
+            render-app!
             , &unit
           :examples $ []
           :schema $ quote $ Fn schema/Op (-> Unit) (:features :io :js-ffi :state)
@@ -287,7 +288,6 @@
                   Fn (-> Unit) (:features :io :js-ffi :state)
                   -> Unit
               on-fonts-ready! $ fn () $ render-app!
-            add-watch! *rail-store :change $ fn (s p) (render-app!)
             println "|App Started"
             , &unit
           :examples $ []
@@ -328,9 +328,7 @@
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
             if (js-nullish? build-errors)
-              do (println "|Code updated.") (clear-phlox-caches!) (remove-watch! *rail-store :change)
-                add-watch! *rail-store :change $ fn (store prev) (render-app!)
-                render-app!
+              do (println "|Code updated.") (clear-phlox-caches!) (render-app!)
                 let
                     hud-ok! $ js-cast hud! $ Fn String String (-> Unit)
                   hud-ok! |ok~ |Ok
